@@ -13,6 +13,10 @@ function validate(text: string): void {
   if (text.length < 1 || text.length > 200) throw new Error(`line is ${text.length} chars, cap is 200`);
   if (text.includes('\n')) throw new Error('line must be a single line');
   if (!/grandma/i.test(text) || !/cookies/i.test(text)) throw new Error('line lost its grandpa markers');
+  if (!/war/i.test(text)) throw new Error('the cookie war must be declared');
+  if (!/biscuits/i.test(text)) throw new Error('reinforcements must be requested');
+  const words = text.split(/\s+/).filter(Boolean);
+  if (words.length < 10) throw new Error('line too thin to sound like grandpa');
 }
 validate(line);
 
